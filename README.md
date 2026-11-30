@@ -11,9 +11,9 @@ funziona anche offline una volta aperta.
   navigabile anche da tastiera), e ottieni modalità, temperatura, tempo, minuti di preriscaldamento,
   spruzzate d'olio e consigli pratici, più le ricette del ricettario che contengono
   quell'ingrediente. C'è anche un timer con suoneria.
-- **Ricette** — le 100 ricette del ricettario Cosori, con ingredienti, procedimento,
-  temperatura, tempi, porzioni e la modalità corrispondente sul Turbo Blaze.
-  Filtrabili per categoria e per ingrediente.
+- **Ricette** — le ricette del ricettario Cosori **confermate dal libretto del Turbo Blaze**:
+  11 su 100. Ingredienti, procedimento, temperatura, tempi, porzioni, timer, e per ciascuna
+  il motivo per cui è rimasta.
 - **Forno → AF** — converte temperatura e tempo di una ricetta da forno nei valori per la
   Cosori, scegliendo da sé la modalità più sensata in base al piatto.
 - **Funzioni** — scheda di tutte le 10 modalità (default, range, ventola, crisper),
@@ -34,29 +34,26 @@ Due fonti diverse, sempre distinte nell'interfaccia:
    ottimi riferimenti, ma conviene controllare la cottura 2-3 minuti prima.
    Testo estratto automaticamente dal PDF e non riscritto.
 
-### Compatibilità delle ricette col Turbo Blaze
+### Perché ci sono solo 11 ricette
 
-Verificata, non stimata:
+Il ricettario è scritto per Premium e Smart, non per il Turbo Blaze, e i due libretti non
+sono convertibili uno nell'altro: sui 26 alimenti presenti in entrambi la differenza di
+temperatura va da −15 a +70 °C e il rapporto dei tempi da 0,44 a 1,50. Nessuna formula
+può colmare quel divario senza inventare.
 
-- le 100 ricette stanno fra 150 e 205 °C, quindi **sono tutte impostabili tali e quali**
-  sul Turbo Blaze (Air Fry 150-230, Bake 125-205, Frozen 150-230, Reheat 150-220).
-  Nessuna ricetta richiede valori fuori portata.
-- **non esiste una conversione uniforme** fra i due libretti: confrontando i 26 alimenti
-  presenti in entrambi, la differenza di temperatura va da −15 a +70 °C e il rapporto
-  dei tempi da 0,44 a 1,50 (solo 5 coppie su 26 entro il ±15%). Per questo l'app non
-  applica nessuna formula automatica: sarebbe inventata.
-- dove il libretto del Turbo Blaze copre lo stesso alimento (**58 ricette su 100**),
-  la scheda ricetta mostra i valori ufficiali del tuo modello accanto a quelli della
-  ricetta. Le associazioni sono state riviste a una a una; piatti impanati, ripieni o
-  composti non hanno corrispondenza e restano senza riferimento.
-- in **33 di quelle 58** la ricetta cuoce almeno il 25% più a lungo di quanto il tuo
-  libretto preveda per lo stesso alimento (le ali di pollo: 30 minuti contro 16-18).
-  In quei casi la scheda apre con un avviso in evidenza e **il timer parte dal minuto
-  del primo controllo**, non dal tempo pieno della ricetta; un secondo pulsante tiene
-  comunque il tempo originale.
-- le 61 ricette che dicono "Selezionare Pollo/Bistecca/..." usano preset che il Turbo
-  Blaze non ha: la scheda lo segnala e indica modalità, temperatura e tempo da impostare
-  a mano.
+Quindi l'app tiene solo le ricette **corroborate da due fonti Cosori indipendenti**: il
+ricettario e il libretto del Turbo Blaze devono indicare, per lo stesso alimento e lo
+stesso taglio, una temperatura che differisce al massimo di 15 °C e tempi entro il 25%.
+Sono 11. Le altre 89 sono state tolte:
+
+- 42 non hanno alcun riscontro nel libretto del Turbo Blaze (tofu croccante, stromboli,
+  uovo allo scotch, soufflé…): nessun modo di verificarle;
+- 42 sono in contrasto col libretto (le ali di pollo: 30 minuti contro 16-18);
+- 5 avevano un accostamento mio troppo grossolano (braciole **senza** osso accostate alla
+  scheda "con osso", patate dolci a 25 mm contro 6 mm, gamberi impanati nel cocco…).
+
+Restano nel repository: `git show f8d376b:js/recipes.js` contiene tutte e 100 le ricette
+estratte dal PDF, se un domani servissero.
 
 Non vengono da nessun manuale, e sono estrapolazioni mie:
 

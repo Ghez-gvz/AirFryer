@@ -184,3 +184,8 @@ main{max-width:720px;margin:0 auto;padding:16px 14px}
   background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.45);color:#ffd9b8}
 .warn strong{color:#fff}
 .timer .alt2{background:transparent;color:var(--dim)}
+
+/* conferma */
+.ok{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;
+  background:rgba(127,212,154,.10);border:1px solid rgba(127,212,154,.38);color:#cfe9d8}
+.ok strong{color:#fff}

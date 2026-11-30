@@ -405,10 +405,11 @@ const RCATS = ['Tutte', 'Colazione', 'Piatti principali', 'Antipasti', 'Contorni
 let rcat = 'Tutte';
 
 function recipeMode(r) {
-  let id = guessMode(r.n + ' ' + r.c, r.temp);
+  // la modalita' e' quella che il libretto del Turbo Blaze indica per lo stesso alimento
+  const tb = FOODS.find(f => f.id === r.tb);
+  if (tb && r.temp >= MODES[tb.mode].minTemp && r.temp <= MODES[tb.mode].maxTemp) return tb.mode;
   const fits = k => r.temp >= MODES[k].minTemp && r.temp <= MODES[k].maxTemp;
-  if (!fits(id)) id = ['airfry', 'bake', 'roast', 'frozen'].find(fits) || id;
-  return id;
+  return ['airfry', 'bake', 'roast', 'frozen'].find(fits) || 'airfry';
 }
 
 function rHay(r) {
@@ -445,18 +446,13 @@ function tbAdvice(r, tb) {
   return `<li>${bits.join('; ')}.</li>`;
 }
 
-/* quanto il libretto del Turbo Blaze e' piu' corto della ricetta */
-function tbGap(r, tb) {
-  if (!tb) return null;
-  const rm = (r.tmin + r.tmax) / 2, fm = (tb.tMin + tb.tMax) / 2;
-  return { ratio: rm / fm, check: tb.tMin, much: rm / fm >= 1.25 };
-}
-
 function recipeCard(r) {
   const m = MODES[recipeMode(r)];
-  const tb = r.tb ? FOODS.find(f => f.id === r.tb) : null;
-  const gap = tbGap(r, tb);
+  const tb = FOODS.find(f => f.id === r.tb);
   const time = r.tmin === r.tmax ? r.tmin : r.tmin + '-' + r.tmax;
+  const tbTime = tb.tMin === tb.tMax ? tb.tMin : tb.tMin + '-' + tb.tMax;
+  const carne = /Pollame|Manzo|Maiale/.test(tb.group);
+
   return `<button class="alt" id="rBack" style="margin-bottom:12px">&larr; Torna all'elenco</button>
   <div class="card">
     <div class="card-head">
@@ -464,29 +460,30 @@ function recipeCard(r) {
         <div class="src">${r.c}${r.s ? ' &middot; ' + r.s : ''} &middot; ricettario pag. ${r.p}</div></div>
       <span class="badge mode">${m.name}</span>
     </div>
-    ${gap && gap.much ? `<div class="warn">Il tuo libretto, per <strong>${tb.name.toLowerCase()}</strong>, indica
-      ${tb.tMin === tb.tMax ? tb.tMin : tb.tMin + '-' + tb.tMax} minuti a ${tb.temp} &deg;C: molto meno dei ${time} della ricetta.
-      <strong>Apri e controlla al minuto ${gap.check}</strong>, poi vai a vista.</div>` : ''}
+
+    <div class="ok">Valori confermati dal tuo libretto: per <strong>${tb.name.toLowerCase()}</strong>
+      indica ${MODES[tb.mode].name} a ${tb.temp} &deg;C per ${tbTime} minuti.</div>
+
     <div class="kpis">
       <div class="kpi"><div class="v">${r.temp}<small>&deg;C</small></div><div class="l">Temperatura</div></div>
-      <div class="kpi"><div class="v">${time}<small> min</small></div><div class="l">Cottura ricetta</div></div>
+      <div class="kpi"><div class="v">${time}<small> min</small></div><div class="l">Cottura</div></div>
       <div class="kpi"><div class="v">${r.prep || '&mdash;'}<small>${r.prep ? ' min' : ''}</small></div><div class="l">Preparazione</div></div>
       <div class="kpi"><div class="v">${preheatMin(r.temp)}<small> min</small></div><div class="l">Preriscalda</div></div>
     </div>
+
     <div class="rows">
-      <div class="row"><span class="k">Modalit&agrave; suggerita</span><span class="v">${m.name} a ${r.temp} &deg;C${m.fan === 5 ? ' &middot; ventola 5' : ' &middot; ventola ' + m.fan}</span></div>
+      <div class="row"><span class="k">Modalit&agrave; suggerita</span><span class="v">${m.name} a ${r.temp} &deg;C &middot; ventola ${m.fan}</span></div>
+      <div class="row"><span class="k">Nel tuo libretto</span><span class="v">${MODES[tb.mode].name} ${tb.temp} &deg;C &middot; ${tbTime} min</span></div>
       ${r.preset ? `<div class="row"><span class="k">Preset originale</span><span class="v">${r.preset} &mdash; il Turbo Blaze non ce l'ha, imposta a mano</span></div>` : ''}
-      ${tb ? `<div class="row"><span class="k">Nel tuo libretto</span><span class="v">${MODES[tb.mode].name} ${tb.temp} &deg;C &middot; ${tb.tMin === tb.tMax ? tb.tMin : tb.tMin + '-' + tb.tMax} min</span></div>` : ''}
-      ${r.multi ? '<div class="row"><span class="k">Attenzione</span><span class="v">la ricetta cambia temperatura: segui i passi</span></div>' : ''}
     </div>
+
     <h4 class="rsec">Ingredienti</h4>
     <ul class="ing">${r.i.map(x => `<li>${x}</li>`).join('')}</ul>
     <h4 class="rsec">Procedimento</h4>
     <ol class="steps">${r.d.map(x => `<li>${x}</li>`).join('')}</ol>
     <ul class="tips">
-      <li>Ricetta scritta per i modelli Premium/Smart: la temperatura &egrave; impostabile tal quale sul Turbo Blaze, ma la tua macchina scalda di pi&ugrave;.</li>
-      ${tbAdvice(r, tb)}
-      ${tb ? `<li>Scheda del libretto: <strong>${tb.name}</strong> &mdash; aprila dalla ricerca per i consigli dedicati.</li>` : ''}
+      ${carne ? '<li>Prova di cottura: <strong>75 &deg;C al cuore</strong> col termometro, la soglia che il tuo libretto indica per le proteine.</li>' : ''}
+      <li>Perch&eacute; questa ricetta &egrave; rimasta: ${r.why}.</li>
     </ul>
     <div class="slot"></div>
   </div>`;
@@ -500,11 +497,7 @@ function openRecipe(p) {
   const box = $('#recipeDetail');
   box.hidden = false;
   box.innerHTML = recipeCard(r);
-  const tb = r.tb ? FOODS.find(f => f.id === r.tb) : null;
-  const gap = tbGap(r, tb);
-  $('.slot', box).replaceWith(gap && gap.much
-    ? makeTimer(gap.check, { min: r.tmax, label: 'tempo pieno della ricetta' })
-    : makeTimer(r.tmax || 10));
+  $('.slot', box).replaceWith(makeTimer(r.tmax || 10));
   $('#rBack').onclick = () => { box.hidden = true; $('#recipeBrowse').hidden = false; };
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -575,10 +568,16 @@ function acSuggest(q) {
       meta: `${MODES[f.mode].name} · ${f.temp}°C`, id: f.id });
   });
 
+  const rmeta = r => `${r.temp}°C · ${r.tmin === r.tmax ? r.tmin : r.tmin + '-' + r.tmax} min`;
   searchRecipes(q, 6).forEach(h => out.push({
-    kind: 'r', s: Math.min(9.5, h.s / 2.2), label: h.r.n,
-    meta: `${h.r.temp}°C · ${h.r.tmin === h.r.tmax ? h.r.tmin : h.r.tmin + '-' + h.r.tmax} min`, id: h.r.p
+    kind: 'r', s: Math.min(9.5, h.s / 2.2), label: h.r.n, meta: rmeta(h.r), id: h.r.p
   }));
+  // prefissi corti: "salm" deve proporre anche le ricette col salmone
+  const last = norm(q).split(' ').pop();
+  if (last.length >= 3) RECIPES.forEach(r => {
+    if (tokens(r.n).some(h => h.startsWith(last)) || norm(r.n).includes(norm(q)))
+      out.push({ kind: 'r', s: 8.5, label: r.n, meta: rmeta(r), id: r.p });
+  });
 
   const seen = new Set();
   return out.sort((a, b) => b.s - a.s).filter(x => {
