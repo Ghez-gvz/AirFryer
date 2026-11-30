@@ -1788,7 +1788,7 @@ const RECIPES = [
 "Spazzolare il lato superiore delle salsicce avvolte (lato della giuntura verso il basso) con il latte e metterla nella friggitrice preriscaldata.",
 "Cuocere a 205° C per 10 minuti o fino a doratura."
 ],
-"tb": "hotdog"
+"tb": null
 },
 {
 "p": 63,
@@ -1992,7 +1992,7 @@ const RECIPES = [
 "Selezionare Cibi Surgelati, regolare il tempo a 8 minuti e premere Avvia/Pausa.",
 "Capovolgere i gamberetti a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!)."
 ],
-"tb": "gamberetti"
+"tb": null
 },
 {
 "p": 69,
@@ -3130,7 +3130,7 @@ const RECIPES = [
 "Mescolare insieme il miele e l'acqua e spennellare la torta a cottura terminata.",
 "Guarnire con noci tritate tostate."
 ],
-"tb": "torta"
+"tb": null
 },
 {
 "p": 106,

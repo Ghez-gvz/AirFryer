@@ -152,11 +152,12 @@ function beep() {
   if (navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 400]);
 }
 
-function makeTimer(minutes) {
+function makeTimer(minutes, alt) {
   const el = document.createElement('div');
   el.className = 'timer';
   el.innerHTML = `<div class="t">--:--</div>
     <button class="go">▶ ${minutes} min</button>
+    ${alt ? `<button class="alt2" title="${alt.label}">▶ ${alt.min} min</button>` : ''}
     <button class="rst">Reset</button>`;
   const out = $('.t', el), go = $('.go', el), rst = $('.rst', el);
   let left = minutes * 60, id = null;
@@ -177,6 +178,7 @@ function makeTimer(minutes) {
     }, 1000);
   };
   rst.onclick = () => { if (id) clearInterval(id); id = null; left = minutes * 60; draw(); go.textContent = `▶ ${minutes} min`; el.classList.remove('ring'); };
+  if (alt) $('.alt2', el).onclick = () => { minutes = alt.min; left = minutes * 60; draw(); if (id) { clearInterval(id); id = null; } go.textContent = `▶ ${minutes} min`; go.click(); };
   return el;
 }
 
@@ -443,9 +445,17 @@ function tbAdvice(r, tb) {
   return `<li>${bits.join('; ')}.</li>`;
 }
 
+/* quanto il libretto del Turbo Blaze e' piu' corto della ricetta */
+function tbGap(r, tb) {
+  if (!tb) return null;
+  const rm = (r.tmin + r.tmax) / 2, fm = (tb.tMin + tb.tMax) / 2;
+  return { ratio: rm / fm, check: tb.tMin, much: rm / fm >= 1.25 };
+}
+
 function recipeCard(r) {
   const m = MODES[recipeMode(r)];
   const tb = r.tb ? FOODS.find(f => f.id === r.tb) : null;
+  const gap = tbGap(r, tb);
   const time = r.tmin === r.tmax ? r.tmin : r.tmin + '-' + r.tmax;
   return `<button class="alt" id="rBack" style="margin-bottom:12px">&larr; Torna all'elenco</button>
   <div class="card">
@@ -454,14 +464,17 @@ function recipeCard(r) {
         <div class="src">${r.c}${r.s ? ' &middot; ' + r.s : ''} &middot; ricettario pag. ${r.p}</div></div>
       <span class="badge mode">${m.name}</span>
     </div>
+    ${gap && gap.much ? `<div class="warn">Il tuo libretto, per <strong>${tb.name.toLowerCase()}</strong>, indica
+      ${tb.tMin === tb.tMax ? tb.tMin : tb.tMin + '-' + tb.tMax} minuti a ${tb.temp} &deg;C: molto meno dei ${time} della ricetta.
+      <strong>Apri e controlla al minuto ${gap.check}</strong>, poi vai a vista.</div>` : ''}
     <div class="kpis">
       <div class="kpi"><div class="v">${r.temp}<small>&deg;C</small></div><div class="l">Temperatura</div></div>
-      <div class="kpi"><div class="v">${time}<small> min</small></div><div class="l">Cottura</div></div>
+      <div class="kpi"><div class="v">${time}<small> min</small></div><div class="l">Cottura ricetta</div></div>
       <div class="kpi"><div class="v">${r.prep || '&mdash;'}<small>${r.prep ? ' min' : ''}</small></div><div class="l">Preparazione</div></div>
       <div class="kpi"><div class="v">${preheatMin(r.temp)}<small> min</small></div><div class="l">Preriscalda</div></div>
     </div>
     <div class="rows">
-      <div class="row"><span class="k">Sul Turbo Blaze</span><span class="v">${m.name} a ${r.temp} &deg;C</span></div>
+      <div class="row"><span class="k">Modalit&agrave; suggerita</span><span class="v">${m.name} a ${r.temp} &deg;C${m.fan === 5 ? ' &middot; ventola 5' : ' &middot; ventola ' + m.fan}</span></div>
       ${r.preset ? `<div class="row"><span class="k">Preset originale</span><span class="v">${r.preset} &mdash; il Turbo Blaze non ce l'ha, imposta a mano</span></div>` : ''}
       ${tb ? `<div class="row"><span class="k">Nel tuo libretto</span><span class="v">${MODES[tb.mode].name} ${tb.temp} &deg;C &middot; ${tb.tMin === tb.tMax ? tb.tMin : tb.tMin + '-' + tb.tMax} min</span></div>` : ''}
       ${r.multi ? '<div class="row"><span class="k">Attenzione</span><span class="v">la ricetta cambia temperatura: segui i passi</span></div>' : ''}
@@ -487,7 +500,11 @@ function openRecipe(p) {
   const box = $('#recipeDetail');
   box.hidden = false;
   box.innerHTML = recipeCard(r);
-  $('.slot', box).replaceWith(makeTimer(r.tmax || 10));
+  const tb = r.tb ? FOODS.find(f => f.id === r.tb) : null;
+  const gap = tbGap(r, tb);
+  $('.slot', box).replaceWith(gap && gap.much
+    ? makeTimer(gap.check, { min: r.tmax, label: 'tempo pieno della ricetta' })
+    : makeTimer(r.tmax || 10));
   $('#rBack').onclick = () => { box.hidden = true; $('#recipeBrowse').hidden = false; };
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }

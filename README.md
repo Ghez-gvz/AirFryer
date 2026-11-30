@@ -45,11 +45,15 @@ Verificata, non stimata:
   presenti in entrambi, la differenza di temperatura va da −15 a +70 °C e il rapporto
   dei tempi da 0,44 a 1,50 (solo 5 coppie su 26 entro il ±15%). Per questo l'app non
   applica nessuna formula automatica: sarebbe inventata.
-- dove il libretto del Turbo Blaze copre lo stesso alimento (**61 ricette su 100**),
+- dove il libretto del Turbo Blaze copre lo stesso alimento (**58 ricette su 100**),
   la scheda ricetta mostra i valori ufficiali del tuo modello accanto a quelli della
-  ricetta, con l'indicazione di quando controllare. Le associazioni sono state riviste
-  a una a una; piatti impanati, ripieni o composti non hanno corrispondenza e restano
-  senza riferimento.
+  ricetta. Le associazioni sono state riviste a una a una; piatti impanati, ripieni o
+  composti non hanno corrispondenza e restano senza riferimento.
+- in **33 di quelle 58** la ricetta cuoce almeno il 25% più a lungo di quanto il tuo
+  libretto preveda per lo stesso alimento (le ali di pollo: 30 minuti contro 16-18).
+  In quei casi la scheda apre con un avviso in evidenza e **il timer parte dal minuto
+  del primo controllo**, non dal tempo pieno della ricetta; un secondo pulsante tiene
+  comunque il tempo originale.
 - le 61 ricette che dicono "Selezionare Pollo/Bistecca/..." usano preset che il Turbo
   Blaze non ha: la scheda lo segnala e indica modalità, temperatura e tempo da impostare
   a mano.
