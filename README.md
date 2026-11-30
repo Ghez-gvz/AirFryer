@@ -52,7 +52,7 @@ Sono 11. Le altre 89 sono state tolte:
 - 5 avevano un accostamento mio troppo grossolano (braciole **senza** osso accostate alla
   scheda "con osso", patate dolci a 25 mm contro 6 mm, gamberi impanati nel cocco…).
 
-Restano nel repository: `git show f8d376b:js/recipes.js` contiene tutte e 100 le ricette
+Restano nel repository: `git show 8423dcd:js/recipes.js` contiene tutte e 100 le ricette
 estratte dal PDF, se un domani servissero.
 
 Non vengono da nessun manuale, e sono estrapolazioni mie:
