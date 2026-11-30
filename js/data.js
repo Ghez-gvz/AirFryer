@@ -307,3 +307,62 @@ const TIPS = [
   { t:'Piatto crisper', d:'Solleva gli alimenti per un flusso d\'aria a 360°: va usato quasi sempre. Toglilo solo per alimenti molto grandi, ciotole o ricette speciali.' },
   { t:'Preriscaldamento', d:'Preriscalda sempre prima di mettere il cibo dentro, a meno che la friggitrice non sia già calda da una cottura precedente. Senza preriscaldamento il cibo non cuoce in modo uniforme.' }
 ];
+
+/* --- Tabella "Giocare con i Preset" (ricettario Cosori, pagg. 5-6) ----
+   Attenzione: sono i preset dei modelli Premium/Smart (CP158-AF, CP137-AF,
+   CS158-AF, CS137-AF), non del Turbo Blaze. Valgono come riferimento
+   incrociato; per il Turbo Blaze fa fede la tabella del suo libretto.
+   --------------------------------------------------------------------- */
+const BOOK_PRESETS = [
+  { g:'Bistecca', rows:[
+    ['Bistecca: ribeye, controfiletto, filetto', 205, '6 (al sangue) / 8 (media) / 10 (ben cotta)', ''],
+    ['Hamburger', 205, '10', ''],
+    ['Polpette di manzo', 205, '8', ''],
+    ['Salsiccia', 205, '8-12', ''],
+    ['Braciola di maiale, senza osso', 205, '12-14', ''],
+    ['Braciola di maiale, con osso', 205, '16-18', '']]},
+  { g:'Frutti di mare', rows:[
+    ['Salmone', 175, '8', ''],
+    ['Tilapia', 175, '6-8', ''],
+    ['Pesce spada', 175, '8-10', '']]},
+  { g:'Gamberetto', rows:[
+    ['Gamberetto', 190, '6-10', 'agitare'],
+    ['Gamberi giganti', 190, '8-10', 'agitare']]},
+  { g:'Bacon', rows:[
+    ['Bacon', 160, '6-8', ''],
+    ['Pancetta', 160, '10', ''],
+    ['Prosciutto di Parma', 160, '6', '']]},
+  { g:'Pollo', rows:[
+    ['Ali di pollo', 195, '20-25', 'agitare'],
+    ['Coscia di pollo / bacchetta', 195, '25', ''],
+    ['Coscia di pollo, senza osso e pelle', 195, '10-12', ''],
+    ['Coscia di pollo, con osso e pelle', 195, '20-30', ''],
+    ['Petto di pollo, senza pelle', 180, '12-14', '']]},
+  { g:'Patatine fritte', rows:[
+    ['Spicchi di patate', 175, '25-30', 'agitare'],
+    ['Patata piccola', 175, '20-25', 'capovolgere'],
+    ['Patatine fritte fresche', 195, '25-30', 'agitare'],
+    ['Patata dolce', 195, '25-30', 'capovolgere']]},
+  { g:'Verdure', rows:[
+    ['Broccoli', 150, '8', 'agitare'],
+    ['Cavolfiore', 150, '10', 'agitare'],
+    ['Zucchine', 150, '10', 'agitare']]},
+  { g:'Ortaggi da radice', rows:[
+    ['Carote', 205, '12', 'agitare'],
+    ['Cavoletti di Bruxelles', 205, '8', 'agitare'],
+    ['Zucca', 205, '10', 'agitare'],
+    ['Mais', 205, '8-12', 'capovolgere']]},
+  { g:'Desserts', rows:[
+    ['Muffins', 150, '15', ''],
+    ['Torta', 150, '30', ''],
+    ['Cupcakes', 150, '15', ''],
+    ['Brownies', 160, '30', '']]},
+  { g:'Pane', rows:[
+    ['Pane di mais', 150, '25-30', ''],
+    ['Panini alla cannella', 165, '15', ''],
+    ['Formaggio alla griglia', 160, '8', ''],
+    ['Pane tostato', 160, '8', '']]},
+  { g:'Alimenti surgelati', rows:[
+    ['Crocchette di pollo', 175, '10', 'agitare'],
+    ['Anelli di cipolla', 175, '10', 'agitare']]}
+];

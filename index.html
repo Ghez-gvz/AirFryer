@@ -20,6 +20,7 @@
 
 <nav class="tabs" role="tablist">
   <button class="tab is-on" data-tab="cerca" role="tab">Cerca</button>
+  <button class="tab" data-tab="ricette" role="tab">Ricette</button>
   <button class="tab" data-tab="converti" role="tab">Forno → AF</button>
   <button class="tab" data-tab="funzioni" role="tab">Funzioni</button>
   <button class="tab" data-tab="consigli" role="tab">Consigli</button>
@@ -48,6 +49,19 @@
 
   <div id="result"></div>
   <div id="alts"></div>
+  <div id="recipeHits"></div>
+</section>
+
+<!-- ============ RICETTE ============ -->
+<section class="panel" id="tab-ricette">
+  <div id="recipeBrowse">
+    <div class="search-wrap">
+      <input id="rq" type="search" placeholder="cerca fra 100 ricette…" autocomplete="off" aria-label="Cerca ricetta">
+    </div>
+    <div class="chips" id="rcats"></div>
+    <div id="recipeList"></div>
+  </div>
+  <div id="recipeDetail" hidden></div>
 </section>
 
 <!-- ============ CONVERTITORE ============ -->
@@ -91,6 +105,11 @@
   </table>
   <p class="note">Dopo il preriscaldamento il display mostra <strong>End</strong>. Se non premi nulla entro 20 minuti la friggitrice si spegne da sola.</p>
 
+  <h2 class="h2">Preset del ricettario</h2>
+  <p class="note" style="margin:0 0 10px">Valori dei preset dei modelli <strong>Premium / Smart</strong> (pagg. 5-6 del ricettario). Il Turbo Blaze non ha questi preset e scalda di più: usali solo come secondo parere, la tabella del tuo libretto resta quella giusta.</p>
+  <div class="search-wrap small"><input id="presetFilter" type="search" placeholder="filtra i preset…" autocomplete="off" aria-label="Filtra preset"></div>
+  <div id="presetTbl"></div>
+
   <h2 class="h2">Tutte le schede</h2>
   <div class="search-wrap small">
     <input id="browse" type="search" placeholder="filtra l'elenco…" autocomplete="off" aria-label="Filtra elenco">
@@ -116,11 +135,14 @@
 </main>
 
 <footer class="foot">
-  Dati dal ricettario Cosori Turbo Blaze (ed. IT, pagg. 42-49). Le schede marcate
-  <span class="badge est">stima</span> sono estrapolazioni, non ufficiali.
+  Tabelle e consigli dal libretto del <strong>Turbo Blaze</strong> (ed. IT, pagg. 42-49).
+  Le 100 ricette e i preset vengono dal ricettario Cosori dei modelli <strong>Premium/Smart</strong>:
+  ottimi riferimenti, ma scritti per un'altra macchina. Le schede marcate
+  <span class="badge est">stima</span> sono estrapolazioni mie, non ufficiali.
 </footer>
 
 <script src="js/data.js"></script>
+<script src="js/recipes.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

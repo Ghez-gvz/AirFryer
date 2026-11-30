@@ -8,25 +8,38 @@ funziona anche offline una volta aperta.
 
 - **Cerca** — scrivi cosa vuoi cucinare (“alette di pollo croccanti”, “patatine surgelate”,
   “riscaldare la pizza”) e ottieni modalità, temperatura, tempo, minuti di preriscaldamento,
-  spruzzate d'olio e consigli pratici. C'è anche un timer con suoneria.
+  spruzzate d'olio e consigli pratici, più le ricette del ricettario che contengono
+  quell'ingrediente. C'è anche un timer con suoneria.
+- **Ricette** — le 100 ricette del ricettario Cosori, con ingredienti, procedimento,
+  temperatura, tempi, porzioni e la modalità corrispondente sul Turbo Blaze.
+  Filtrabili per categoria e per ingrediente.
 - **Forno → AF** — converte temperatura e tempo di una ricetta da forno nei valori per la
   Cosori, scegliendo da sé la modalità più sensata in base al piatto.
 - **Funzioni** — scheda di tutte le 10 modalità (default, range, ventola, crisper),
-  tabella del preriscaldamento ed elenco completo degli alimenti.
-- **Consigli** — i suggerimenti dello chef dal ricettario.
+  tabella del preriscaldamento, tabella dei preset del ricettario ed elenco completo
+  degli alimenti.
+- **Consigli** — i suggerimenti dello chef dal libretto.
 
 ## Da dove vengono i dati
 
-Dal ricettario ufficiale in dotazione (edizione italiana, pagg. 42-49): tabelle delle funzioni
-di cottura, tabella del preriscaldamento, tabelle degli alimenti e consigli dello chef.
+Due fonti diverse, sempre distinte nell'interfaccia:
 
-Due cose **non** vengono dal manuale e sono mie estrapolazioni:
+1. **Libretto del Turbo Blaze** (ed. italiana, pagg. 42-49) — funzioni di cottura,
+   preriscaldamento, tabelle degli alimenti, consigli dello chef. È la fonte giusta
+   per questa macchina.
+2. **Ricettario Cosori** per i modelli CP158-AF / CP137-AF / CS158-AF / CS137-AF
+   (Premium e Smart) — le 100 ricette e la tabella “Giocare con i Preset”.
+   Il Turbo Blaze è una macchina diversa e più potente: le ricette restano
+   ottimi riferimenti, ma conviene controllare la cottura 2-3 minuti prima.
+   Testo estratto automaticamente dal PDF e non riscritto.
 
-- le schede marcate con il badge `stima` (alimenti non presenti nelle tabelle originali);
+Non vengono da nessun manuale, e sono estrapolazioni mie:
+
+- le schede alimento marcate col badge `stima`;
 - il **conteggio delle spruzzate d'olio**, calcolato su uno spruzzino normale
   (~1 ml a spruzzata) e sulla quantità di riferimento di ogni scheda;
-- la regolazione automatica dei tempi in base alla quantità nel cestello
-  (Poca −10%, Pieno +18%).
+- la regolazione dei tempi in base alla quantità nel cestello (Poca −10%, Pieno +18%);
+- l'abbinamento ricetta → modalità del Turbo Blaze.
 
 In cucina vince sempre il controllo a vista: i tempi sono un punto di partenza.
 
@@ -43,9 +56,10 @@ intero e continua a funzionare senza rete.
 ## Struttura
 
 ```
-index.html             pagina unica con le quattro schede
+index.html             pagina unica con le cinque schede
 css/style.css          stile
-js/data.js             dati: modalità, preriscaldamento, alimenti, consigli
+js/data.js             modalità, preriscaldamento, alimenti, consigli, preset
+js/recipes.js          le 100 ricette (generate dal PDF del ricettario)
 js/app.js              ricerca, calcoli, convertitore, timer
 sw.js                  service worker per l'uso offline
 manifest.webmanifest   per l'installazione come app

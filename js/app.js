@@ -19,6 +19,21 @@ function tokens(s) {
   return norm(s).split(' ').filter(w => w.length > 1 && !STOP.has(w));
 }
 
+/* sinonimi: il ricettario dice "ali", tu scrivi "alette" */
+const SYN = {
+  alette: ['ali', 'aletta'], ali: ['alette'], alucce: ['ali'], wings: ['ali', 'alette'],
+  gamberetti: ['gamberi', 'gambero'], gamberi: ['gamberetti', 'gambero'], gambero: ['gamberetti', 'gamberi'],
+  patatine: ['patate', 'patata'], patate: ['patatine', 'patata'], patata: ['patate', 'patatine'],
+  coscette: ['bacchette', 'cosce', 'coscia'], fusi: ['bacchette', 'cosce', 'coscia'],
+  cosce: ['coscia', 'bacchette'], coscia: ['cosce', 'bacchette'],
+  wurstel: ['hot', 'dog'], manzo: ['bistecca', 'ribeye', 'controfiletto'],
+  bistecca: ['manzo', 'ribeye', 'controfiletto'], dolci: ['dessert', 'torta', 'muffin'],
+  dolce: ['dessert'], uova: ['uovo'], uovo: ['uova'], melanzana: ['melanzane'],
+  pesce: ['tilapia', 'salmone', 'merluzzo'], maiale: ['braciola', 'braciole', 'lombo'],
+  cavoletti: ['bruxelles'], mais: ['pannocchia'], pannocchia: ['mais']
+};
+const variants = t => [t].concat(SYN[t] || []);
+
 function fields(f) {
   if (!f._f) f._f = {
     name:  tokens(f.name),
@@ -45,8 +60,11 @@ function score(food, qTok, flags) {
   let s = 0;
   for (const t of qTok) {
     let best = 0;
-    for (const field of ['name', 'alias', 'group'])
-      for (const h of f[field]) best = Math.max(best, tokMatch(t, h) * W[field]);
+    variants(t).forEach((v, vi) => {
+      const pen = vi ? 0.9 : 1;
+      for (const field of ['name', 'alias', 'group'])
+        for (const h of f[field]) best = Math.max(best, tokMatch(v, h) * W[field] * pen);
+    });
     s += best;
   }
   if (!s) return 0;
@@ -230,7 +248,7 @@ function renderAlts(hits) {
 function doSearch() {
   const q = $('#q').value;
   const { hits } = search(q);
-  if (!q.trim()) { $('#result').innerHTML = ''; $('#alts').innerHTML = ''; $('#qtyRow').hidden = true; return; }
+  if (!q.trim()) { $('#result').innerHTML = ''; $('#alts').innerHTML = ''; $('#recipeHits').innerHTML = ''; $('#qtyRow').hidden = true; return; }
   if (!hits.length) {
     $('#qtyRow').hidden = true;
     $('#alts').innerHTML = '';
@@ -239,10 +257,12 @@ function doSearch() {
       Prova con un nome più generico (“pesce bianco”, “verdure”, “crocchette”),
       oppure usa il <strong>convertitore Forno → AF</strong> se hai i dati di una ricetta da forno.
     </div>`;
+    renderRecipeHits(q);
     return;
   }
   renderResult(hits[0].f);
   renderAlts(hits);
+  renderRecipeHits(q);
 }
 
 /* ============ convertitore forno → friggitrice ============ */
@@ -377,6 +397,126 @@ function renderChips() {
   $$('#chips .chip').forEach(c => c.onclick = () => { $('#q').value = c.textContent; doSearch(); });
 }
 
+
+/* ============ ricette del ricettario ============ */
+const RCATS = ['Tutte', 'Colazione', 'Piatti principali', 'Antipasti', 'Contorni', 'Dolci'];
+let rcat = 'Tutte';
+
+function recipeMode(r) {
+  let id = guessMode(r.n + ' ' + r.c, r.temp);
+  const fits = k => r.temp >= MODES[k].minTemp && r.temp <= MODES[k].maxTemp;
+  if (!fits(id)) id = ['airfry', 'bake', 'roast', 'frozen'].find(fits) || id;
+  return id;
+}
+
+function rHay(r) {
+  if (!r._h) r._h = tokens([r.n, r.c, r.i.join(' ')].join(' '));
+  return r._h;
+}
+
+function searchRecipes(q, limit) {
+  const qTok = tokens(q);
+  if (!qTok.length) return [];
+  return RECIPES.map(r => {
+    const nameTok = tokens(r.n), hay = rHay(r);
+    let s = 0;
+    for (const t of qTok) {
+      let best = 0;
+      variants(t).forEach((v, vi) => {
+        const pen = vi ? 0.9 : 1;
+        for (const h of nameTok) best = Math.max(best, tokMatch(v, h) * pen);
+        for (const h of hay) best = Math.max(best, tokMatch(v, h) * 0.45 * pen);
+      });
+      s += best;
+    }
+    return { r, s };
+  }).filter(x => x.s >= 7).sort((a, b) => b.s - a.s).slice(0, limit || 50);
+}
+
+function recipeCard(r) {
+  const m = MODES[recipeMode(r)];
+  const time = r.tmin === r.tmax ? r.tmin : r.tmin + '-' + r.tmax;
+  return `<button class="alt" id="rBack" style="margin-bottom:12px">&larr; Torna all'elenco</button>
+  <div class="card">
+    <div class="card-head">
+      <div><h3>${r.n}</h3>
+        <div class="src">${r.c}${r.s ? ' &middot; ' + r.s : ''} &middot; ricettario pag. ${r.p}</div></div>
+      <span class="badge mode">${m.name}</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">${r.temp}<small>&deg;C</small></div><div class="l">Temperatura</div></div>
+      <div class="kpi"><div class="v">${time}<small> min</small></div><div class="l">Cottura</div></div>
+      <div class="kpi"><div class="v">${r.prep || '&mdash;'}<small>${r.prep ? ' min' : ''}</small></div><div class="l">Preparazione</div></div>
+      <div class="kpi"><div class="v">${preheatMin(r.temp)}<small> min</small></div><div class="l">Preriscalda</div></div>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="k">Sul Turbo Blaze</span><span class="v">${m.name} a ${r.temp} &deg;C</span></div>
+      ${r.preset ? `<div class="row"><span class="k">Preset originale</span><span class="v">${r.preset} (Premium/Smart)</span></div>` : ''}
+      ${r.multi ? '<div class="row"><span class="k">Attenzione</span><span class="v">la ricetta cambia temperatura: segui i passi</span></div>' : ''}
+    </div>
+    <h4 class="rsec">Ingredienti</h4>
+    <ul class="ing">${r.i.map(x => `<li>${x}</li>`).join('')}</ul>
+    <h4 class="rsec">Procedimento</h4>
+    <ol class="steps">${r.d.map(x => `<li>${x}</li>`).join('')}</ol>
+    <p class="note">Ricetta scritta per i modelli Premium/Smart: il Turbo Blaze &egrave; pi&ugrave; potente, controlla 2-3 minuti prima della fine.</p>
+    <div class="slot"></div>
+  </div>`;
+}
+
+function openRecipe(p) {
+  const r = RECIPES.find(x => x.p === p);
+  if (!r) return;
+  showTab('ricette');
+  $('#recipeBrowse').hidden = true;
+  const box = $('#recipeDetail');
+  box.hidden = false;
+  box.innerHTML = recipeCard(r);
+  $('.slot', box).replaceWith(makeTimer(r.tmax || 10));
+  $('#rBack').onclick = () => { box.hidden = true; $('#recipeBrowse').hidden = false; };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderRecipeList() {
+  const q = $('#rq').value;
+  let list = q.trim() ? searchRecipes(q, 100).map(x => x.r) : RECIPES;
+  if (rcat !== 'Tutte') list = list.filter(r => r.c === rcat);
+  $('#recipeList').innerHTML = list.length
+    ? list.map(r => `<button class="alt" data-p="${r.p}">
+        <span>${r.n}</span>
+        <span class="meta">${r.temp}&deg;C &middot; ${r.tmin === r.tmax ? r.tmin : r.tmin + '-' + r.tmax} min</span></button>`).join('')
+    : '<div class="empty">Nessuna ricetta trovata.</div>';
+  $$('#recipeList .alt').forEach(b => b.onclick = () => openRecipe(+b.dataset.p));
+}
+
+function renderRecipeCats() {
+  $('#rcats').innerHTML = RCATS.map(c =>
+    `<button class="chip${c === rcat ? ' is-on' : ''}" data-c="${c}">${c}</button>`).join('');
+  $$('#rcats .chip').forEach(b => b.onclick = () => { rcat = b.dataset.c; renderRecipeCats(); renderRecipeList(); });
+}
+
+function renderPresets(filter) {
+  const f = norm(filter || '');
+  const groups = BOOK_PRESETS.map(g => ({
+    g: g.g, rows: g.rows.filter(r => !f || norm(g.g + ' ' + r[0]).includes(f))
+  })).filter(g => g.rows.length);
+  $('#presetTbl').innerHTML = groups.map(g => `
+    <h3 class="psub">${g.g}</h3>
+    <table class="tbl"><tbody>${g.rows.map(r => `<tr>
+      <td>${r[0]}</td><td style="white-space:nowrap">${r[1]} &deg;C</td>
+      <td style="white-space:nowrap">${r[2]} min</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>`).join('')
+    || '<div class="empty">Nessun preset.</div>';
+}
+
+function renderRecipeHits(q) {
+  const hits = searchRecipes(q, 6);
+  const box = $('#recipeHits');
+  if (!hits.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="alt-h">Ricette dal ricettario (${hits.length})</div>` + hits.map(h =>
+    `<button class="alt" data-p="${h.r.p}"><span>${h.r.n}</span>
+     <span class="meta">${h.r.temp}&deg;C &middot; ${h.r.tmin === h.r.tmax ? h.r.tmin : h.r.tmin + '-' + h.r.tmax} min</span></button>`).join('');
+  $$('#recipeHits .alt').forEach(b => b.onclick = () => openRecipe(+b.dataset.p));
+}
+
 /* ============ tab switching ============ */
 function showTab(name) {
   $$('.tab').forEach(t => t.classList.toggle('is-on', t.dataset.tab === name));
@@ -398,8 +538,12 @@ $$('#qtySeg button').forEach(b => b.onclick = () => {
 $('#cv-go').onclick = convert;
 $$('#cv-temp, #cv-time').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') convert(); }));
 $('#browse').addEventListener('input', e => renderAll(e.target.value));
+$('#presetFilter').addEventListener('input', e => renderPresets(e.target.value));
+let rtId;
+$('#rq').addEventListener('input', () => { clearTimeout(rtId); rtId = setTimeout(renderRecipeList, 120); });
 
 renderChips(); renderModes(); renderAll(); renderTips();
+renderRecipeCats(); renderRecipeList(); renderPresets();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
