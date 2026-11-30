@@ -433,8 +433,19 @@ function searchRecipes(q, limit) {
   }).filter(x => x.s >= 7).sort((a, b) => b.s - a.s).slice(0, limit || 50);
 }
 
+function tbAdvice(r, tb) {
+  if (!tb) return '';
+  const bits = [];
+  if (tb.tMin < r.tmin) bits.push(`il tuo libretto, per &ldquo;${tb.name.toLowerCase()}&rdquo;, sta su ${tb.tMin === tb.tMax ? tb.tMin : tb.tMin + '-' + tb.tMax} minuti: controlla gi&agrave; al minuto ${tb.tMin}`);
+  else if (tb.tMax > r.tmax) bits.push(`il tuo libretto, per &ldquo;${tb.name.toLowerCase()}&rdquo;, arriva a ${tb.tMax} minuti: se a fine tempo non &egrave; pronto, prosegui`);
+  if (Math.abs(tb.temp - r.temp) >= 10) bits.push(`per lo stesso alimento il libretto usa ${tb.temp} &deg;C invece di ${r.temp} &deg;C`);
+  if (!bits.length) return `<li>Coincide con la scheda &ldquo;${tb.name}&rdquo; del tuo libretto: valori gi&agrave; adatti al Turbo Blaze.</li>`;
+  return `<li>${bits.join('; ')}.</li>`;
+}
+
 function recipeCard(r) {
   const m = MODES[recipeMode(r)];
+  const tb = r.tb ? FOODS.find(f => f.id === r.tb) : null;
   const time = r.tmin === r.tmax ? r.tmin : r.tmin + '-' + r.tmax;
   return `<button class="alt" id="rBack" style="margin-bottom:12px">&larr; Torna all'elenco</button>
   <div class="card">
@@ -451,14 +462,19 @@ function recipeCard(r) {
     </div>
     <div class="rows">
       <div class="row"><span class="k">Sul Turbo Blaze</span><span class="v">${m.name} a ${r.temp} &deg;C</span></div>
-      ${r.preset ? `<div class="row"><span class="k">Preset originale</span><span class="v">${r.preset} (Premium/Smart)</span></div>` : ''}
+      ${r.preset ? `<div class="row"><span class="k">Preset originale</span><span class="v">${r.preset} &mdash; il Turbo Blaze non ce l'ha, imposta a mano</span></div>` : ''}
+      ${tb ? `<div class="row"><span class="k">Nel tuo libretto</span><span class="v">${MODES[tb.mode].name} ${tb.temp} &deg;C &middot; ${tb.tMin === tb.tMax ? tb.tMin : tb.tMin + '-' + tb.tMax} min</span></div>` : ''}
       ${r.multi ? '<div class="row"><span class="k">Attenzione</span><span class="v">la ricetta cambia temperatura: segui i passi</span></div>' : ''}
     </div>
     <h4 class="rsec">Ingredienti</h4>
     <ul class="ing">${r.i.map(x => `<li>${x}</li>`).join('')}</ul>
     <h4 class="rsec">Procedimento</h4>
     <ol class="steps">${r.d.map(x => `<li>${x}</li>`).join('')}</ol>
-    <p class="note">Ricetta scritta per i modelli Premium/Smart: il Turbo Blaze &egrave; pi&ugrave; potente, controlla 2-3 minuti prima della fine.</p>
+    <ul class="tips">
+      <li>Ricetta scritta per i modelli Premium/Smart: la temperatura &egrave; impostabile tal quale sul Turbo Blaze, ma la tua macchina scalda di pi&ugrave;.</li>
+      ${tbAdvice(r, tb)}
+      ${tb ? `<li>Scheda del libretto: <strong>${tb.name}</strong> &mdash; aprila dalla ricerca per i consigli dedicati.</li>` : ''}
+    </ul>
     <div class="slot"></div>
   </div>`;
 }
@@ -517,6 +533,79 @@ function renderRecipeHits(q) {
   $$('#recipeHits .alt').forEach(b => b.onclick = () => openRecipe(+b.dataset.p));
 }
 
+
+/* ============ autocompletamento ============ */
+let acItems = [], acIdx = -1;
+
+function acSuggest(q) {
+  const qn = norm(q);
+  if (qn.length < 2) return [];
+  const qTok = tokens(q);
+  const out = [];
+
+  FOODS.forEach(f => {
+    const f2 = fields(f);
+    let best = 0, via = '';
+    [...f2.name, ...f2.alias].forEach(h => {
+      if (h.startsWith(qn.split(' ').pop())) best = Math.max(best, 9);
+    });
+    if (norm(f.name).includes(qn)) best = Math.max(best, 10);
+    (f.alias || []).forEach(a => {
+      if (norm(a).includes(qn) && best < 8) { best = 8; via = a; }
+    });
+    if (!best && qTok.length) best = Math.min(8, score(f, qTok, readFlags(q)) / 2);
+    if (best >= 4) out.push({ kind: 'f', s: best, label: f.name, via,
+      meta: `${MODES[f.mode].name} · ${f.temp}°C`, id: f.id });
+  });
+
+  searchRecipes(q, 6).forEach(h => out.push({
+    kind: 'r', s: Math.min(9.5, h.s / 2.2), label: h.r.n,
+    meta: `${h.r.temp}°C · ${h.r.tmin === h.r.tmax ? h.r.tmin : h.r.tmin + '-' + h.r.tmax} min`, id: h.r.p
+  }));
+
+  const seen = new Set();
+  return out.sort((a, b) => b.s - a.s).filter(x => {
+    const k = x.kind + x.label;
+    if (seen.has(k)) return false;
+    seen.add(k); return true;
+  }).slice(0, 8);
+}
+
+function acRender(list) {
+  const box = $('#ac');
+  acItems = list; acIdx = -1;
+  if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = list.map((x, i) => `<button class="ac-it" data-i="${i}" type="button">
+      <span class="ac-l">${x.label}${x.via ? ` <em>(${x.via})</em>` : ''}</span>
+      <span class="ac-m">${x.kind === 'r' ? 'ricetta · ' : ''}${x.meta}</span>
+    </button>`).join('');
+  $$('.ac-it', box).forEach(b => {
+    b.addEventListener('mousedown', e => e.preventDefault());   // non perdere il focus
+    b.onclick = () => acPick(+b.dataset.i);
+  });
+}
+
+function acClose() { const b = $('#ac'); b.hidden = true; b.innerHTML = ''; acItems = []; acIdx = -1; }
+
+function acPick(i) {
+  const x = acItems[i];
+  if (!x) return;
+  acClose();
+  if (x.kind === 'r') { $('#q').blur(); openRecipe(x.id); return; }
+  $('#q').value = x.label;
+  $('#q').blur();
+  doSearch();
+}
+
+function acMove(d) {
+  if (!acItems.length) return;
+  acIdx = (acIdx + d + acItems.length) % acItems.length;
+  $$('#ac .ac-it').forEach((b, i) => b.classList.toggle('on', i === acIdx));
+  const el = $(`#ac .ac-it[data-i="${acIdx}"]`);
+  if (el) el.scrollIntoView({ block: 'nearest' });
+}
+
 /* ============ tab switching ============ */
 function showTab(name) {
   $$('.tab').forEach(t => t.classList.toggle('is-on', t.dataset.tab === name));
@@ -525,9 +614,24 @@ function showTab(name) {
 
 /* ============ avvio ============ */
 let tId;
-$('#q').addEventListener('input', () => { clearTimeout(tId); tId = setTimeout(doSearch, 120); });
-$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.target.blur(); doSearch(); } });
-$('#clear').onclick = () => { $('#q').value = ''; doSearch(); $('#q').focus(); };
+$('#q').addEventListener('input', () => {
+  clearTimeout(tId);
+  acRender(acSuggest($('#q').value));
+  tId = setTimeout(doSearch, 120);
+});
+$('#q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); acMove(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); acMove(-1); }
+  else if (e.key === 'Escape') acClose();
+  else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (acIdx >= 0) acPick(acIdx);
+    else { acClose(); e.target.blur(); doSearch(); }
+  }
+});
+$('#q').addEventListener('focus', () => { if ($('#q').value.trim()) acRender(acSuggest($('#q').value)); });
+$('#q').addEventListener('blur', () => setTimeout(acClose, 150));
+$('#clear').onclick = () => { $('#q').value = ''; acClose(); doSearch(); $('#q').focus(); };
 $$('.tab').forEach(t => t.onclick = () => showTab(t.dataset.tab));
 $$('#qtySeg button').forEach(b => b.onclick = () => {
   $$('#qtySeg button').forEach(x => x.classList.remove('is-on'));

@@ -7,7 +7,8 @@ funziona anche offline una volta aperta.
 ## Cosa fa
 
 - **Cerca** — scrivi cosa vuoi cucinare (“alette di pollo croccanti”, “patatine surgelate”,
-  “riscaldare la pizza”) e ottieni modalità, temperatura, tempo, minuti di preriscaldamento,
+  “riscaldare la pizza”), con autocompletamento cliccabile mentre scrivi (schede e ricette,
+  navigabile anche da tastiera), e ottieni modalità, temperatura, tempo, minuti di preriscaldamento,
   spruzzate d'olio e consigli pratici, più le ricette del ricettario che contengono
   quell'ingrediente. C'è anche un timer con suoneria.
 - **Ricette** — le 100 ricette del ricettario Cosori, con ingredienti, procedimento,
@@ -33,13 +34,33 @@ Due fonti diverse, sempre distinte nell'interfaccia:
    ottimi riferimenti, ma conviene controllare la cottura 2-3 minuti prima.
    Testo estratto automaticamente dal PDF e non riscritto.
 
+### Compatibilità delle ricette col Turbo Blaze
+
+Verificata, non stimata:
+
+- le 100 ricette stanno fra 150 e 205 °C, quindi **sono tutte impostabili tali e quali**
+  sul Turbo Blaze (Air Fry 150-230, Bake 125-205, Frozen 150-230, Reheat 150-220).
+  Nessuna ricetta richiede valori fuori portata.
+- **non esiste una conversione uniforme** fra i due libretti: confrontando i 26 alimenti
+  presenti in entrambi, la differenza di temperatura va da −15 a +70 °C e il rapporto
+  dei tempi da 0,44 a 1,50 (solo 5 coppie su 26 entro il ±15%). Per questo l'app non
+  applica nessuna formula automatica: sarebbe inventata.
+- dove il libretto del Turbo Blaze copre lo stesso alimento (**61 ricette su 100**),
+  la scheda ricetta mostra i valori ufficiali del tuo modello accanto a quelli della
+  ricetta, con l'indicazione di quando controllare. Le associazioni sono state riviste
+  a una a una; piatti impanati, ripieni o composti non hanno corrispondenza e restano
+  senza riferimento.
+- le 61 ricette che dicono "Selezionare Pollo/Bistecca/..." usano preset che il Turbo
+  Blaze non ha: la scheda lo segnala e indica modalità, temperatura e tempo da impostare
+  a mano.
+
 Non vengono da nessun manuale, e sono estrapolazioni mie:
 
 - le schede alimento marcate col badge `stima`;
 - il **conteggio delle spruzzate d'olio**, calcolato su uno spruzzino normale
   (~1 ml a spruzzata) e sulla quantità di riferimento di ogni scheda;
 - la regolazione dei tempi in base alla quantità nel cestello (Poca −10%, Pieno +18%);
-- l'abbinamento ricetta → modalità del Turbo Blaze.
+- l'abbinamento ricetta → modalità del Turbo Blaze e l'accostamento ricetta → scheda del libretto.
 
 In cucina vince sempre il controllo a vista: i tempi sono un punto di partenza.
 

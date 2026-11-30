@@ -41,7 +41,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 175° C e premere Avvia/Pausa.",
 "Rivestire il cestello interno preriscaldato con carta da forno.",
 "Posizionare le focaccine sopra la carta da forno e cuocere per 12 minuti a 175° C, fino a doratura."
-]
+],
+"tb": null
 },
 {
 "p": 9,
@@ -78,7 +79,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 175° C e premere Avvia/Pausa.",
 "Rivestire il cestello interno preriscaldato con carta da forno e posizionare le focaccine sulla parte superiore.",
 "Cuocere per 12 minuti a 175° C, fino a doratura."
-]
+],
+"tb": null
 },
 {
 "p": 10,
@@ -110,7 +112,8 @@ const RECIPES = [
 "Versare la miscela di crema sulle uova.",
 "Mettere gli stampini nella friggitrice ad aria preriscaldata e cuocere per 4 minuti a 175° C, finché l'albume è completamente fissato.",
 "Condire a piacere con sale e pepe."
-]
+],
+"tb": null
 },
 {
 "p": 11,
@@ -144,7 +147,8 @@ const RECIPES = [
 "Mescolare insieme in una ciotola lo zucchero e la cannella.",
 "Rivestire i bastoncini della miscela di zucchero alla cannella quando sono cotti.",
 "Servire con sciroppo d'acero e polvere di zucchero a velo."
-]
+],
+"tb": null
 },
 {
 "p": 12,
@@ -175,7 +179,8 @@ const RECIPES = [
 "Selezionare Pane, regolare a 10 minuti e premere Avvia/Pausa.",
 "Togliere i muffin dopo 7 minuti lasciando l'uovo per il tempo pieno.",
 "Assemblare il sandwich mettendo l'uovo cotto sopra il muffin e servirlo."
-]
+],
+"tb": null
 },
 {
 "p": 13,
@@ -219,7 +224,8 @@ const RECIPES = [
 "Cospargere la parte superiore dei muffin con la copertura delle briciole.",
 "Mettere le tazze dei muffin nella friggitrice preriscaldata. Potrebbe essere necessario lavorare in gruppi.",
 "Cuocere i muffin a 175° C per 12 minuti."
-]
+],
+"tb": "muffin"
 },
 {
 "p": 14,
@@ -255,7 +261,8 @@ const RECIPES = [
 "Mettere il toast nella friggitrice preriscaldata e cuocere per 10 minuti a 175° C.",
 "Rimuovere accuratamente il toast con una spatola quando è cotto.",
 "Servire con pistacchi tritati e sciroppo d'acero."
-]
+],
+"tb": null
 },
 {
 "p": 15,
@@ -281,7 +288,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice dell'aria Cosori, regolare a 160° C e premere Avvia/Pausa.",
 "Posizionare il bacon nella friggitrice preriscaldata.",
 "Selezionare Bacon e premere Avvia/Pausa."
-]
+],
+"tb": "pancetta"
 },
 {
 "p": 16,
@@ -309,7 +317,8 @@ const RECIPES = [
 "Mettere la pizza nella friggitrice preriscaldata e cuocere per 8 minuti a 175° C.",
 "Rimuovere i cestelli dopo 5 minuti e rompere l'uovo sulla pizza.",
 "Rimettere i cestelli nella friggitrice e completare la cottura. Guarnire con coriandolo tritato e servire."
-]
+],
+"tb": "pizza"
 },
 {
 "p": 18,
@@ -341,7 +350,8 @@ const RECIPES = [
 "Mettere la bistecca nella friggitrice preriscaldata.",
 "Selezionare Bistecca e premere Avvia/Pausa.",
 "Togliere la bistecca dalla friggitrice quando è cotta e lasciare riposare per 10 minuti prima di affettare e servire."
-]
+],
+"tb": "bistecca"
 },
 {
 "p": 19,
@@ -376,7 +386,8 @@ const RECIPES = [
 "Strofinare l'olio vegetale sulla bistecca e condire con sale e pepe.",
 "Mettere la bistecca nella friggitrice preriscaldata. Selezionare Bistecca, regolare il tempo a 6 minuti (questo risulterà il tempo medio) e premere Avvia/Pausa.",
 "Lasciare riposare la bistecca per 5 minuti al termine, poi tagliare, guarnire con salsa Chimichurri e servire."
-]
+],
+"tb": "bistecca"
 },
 {
 "p": 20,
@@ -413,7 +424,8 @@ const RECIPES = [
 "Condire la crema di rafano con sale e pepe a piacere.",
 "Al termine della cottura, rimuovere la carne dalla friggitrice e lasciare riposare per 5-10 minuti prima di affettare.",
 "Assemblare un panino aggiungendo un po' della crema di rafano alla base del panino insieme alla rucola, gli scalogni affettati e la bistecca affettata."
-]
+],
+"tb": "bistecca"
 },
 {
 "p": 21,
@@ -441,7 +453,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori e premere Avvia/Pausa.",
 "Mettere la bistecca nella friggitrice preriscaldata, selezionare Bistecca, e premere Avvia/Pausa.",
 "Affettare ad angolo per tagliare con forza il muscolo. Condire con sale e pepe, poi guarnire con basilico e servire."
-]
+],
+"tb": "bistecca"
 },
 {
 "p": 22,
@@ -474,7 +487,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori e premere Avvia/Pausa.",
 "Rimuovere le polpette dal frigorifero e aggiungerle ai cestelli della friggitrice preriscaldata. Spruzzare le polpette con lo spray da cucina e cuocere a 205° C per 8 minuti.",
 "Servire con salsa marinara e parmigiano grattugiato."
-]
+],
+"tb": "polpette"
 },
 {
 "p": 23,
@@ -508,7 +522,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori e premere Avvia/Pausa.",
 "Ricoprire le polpette di olio d'oliva e metterle nella friggitrice preriscaldata.",
 "Selezionare Bistecca, regolare il tempo a 10 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "polpette"
 },
 {
 "p": 24,
@@ -543,7 +558,8 @@ const RECIPES = [
 "Disporre le polpette refrigerate nella friggitrice preriscaldata.",
 "Selezionare Bistecca, regolare il tempo a 10 minuti e premere Avvia/Pausa.",
 "Liberamente spugnare le polpette con la salsa ogni 2 minuti."
-]
+],
+"tb": "polpette"
 },
 {
 "p": 25,
@@ -572,7 +588,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 195° C e premere Avvia/Pausa.",
 "Mettere il pollo nella friggitrice preriscaldata.",
 "Selezionare Pollo, regolare il tempo a 20 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "cosce-pollo"
 },
 {
 "p": 26,
@@ -609,7 +626,8 @@ const RECIPES = [
 "Spennellare il pollo con un po di salsa barbecue ogni 5 minuti.",
 "Togliere il pollo dalla friggitrice quando ha terminato la cottura.",
 "Servire con altra salsa barbecue a parte."
-]
+],
+"tb": "cosce-pollo"
 },
 {
 "p": 27,
@@ -639,7 +657,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 195° C e premere Avvia/Pausa.",
 "Mettere le cosce di pollo nella friggitrice preriscaldata.",
 "Selezionare Pollo, regolare il tempo a 20 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "cosce-pollo"
 },
 {
 "p": 28,
@@ -668,7 +687,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare 195° C e premere Avvia/Pausa.",
 "Mettere le cosce di pollo nella friggitrice preriscaldata e rabboccare con la glassa rimanente.",
 "Selezionare Pollo, regolare il tempo a 20 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "cosce-pollo"
 },
 {
 "p": 29,
@@ -700,7 +720,8 @@ const RECIPES = [
 "Togliere le cosce di pollo dal frigo e metterle nella friggitrice preriscaldata.",
 "Cuocere a 175° C per 20 minuti.",
 "Servire con riso basmati al vapore."
-]
+],
+"tb": "coscette-pollo"
 },
 {
 "p": 30,
@@ -729,7 +750,8 @@ const RECIPES = [
 "Selezionare Pollo, regolare il tempo a 15 minuti e premere Avvia/Pausa.",
 "Rimuovere i cestelli dalla friggitrice quando mancano 5 minuti sul timer. Imbottire il pollo con altra marinata e rimettere i cestini per terminare la cottura.",
 "Condire con sale, un filo di miele e guarnire con fettine di limone."
-]
+],
+"tb": "cosce-pollo"
 },
 {
 "p": 31,
@@ -759,7 +781,8 @@ const RECIPES = [
 "Mescolare il miele rimanente e la salsa di soia insieme in una piccola ciotola.",
 "Spennellare il pollo con la salsa di soia dopo 8 minuti di cottura, poi tornare alla friggitrice e terminare la cottura per 4 minuti.",
 "Servire con broccoli cinesi e riso al vapore."
-]
+],
+"tb": "cosce-pollo"
 },
 {
 "p": 32,
@@ -795,7 +818,8 @@ const RECIPES = [
 "Selezionare Pollo e premere Avvia/Pausa.",
 "Capovolgere il pollo a metà cottura e spruzzare con uno spray da cucina.",
 "Lasciare raffreddare per 5 minuti appena terminata la cottura e poi servire."
-]
+],
+"tb": "cosce-pollo"
 },
 {
 "p": 33,
@@ -827,7 +851,8 @@ const RECIPES = [
 "Cuocere i petti di pollo a 180° C per 12 minuti.",
 "Mettere 1 fetta di mozzarella su ciascun petto quando mancano 2 minuti sul timer.",
 "Servire con salsa marinara e guarnire con prezzemolo fresco tritato."
-]
+],
+"tb": null
 },
 {
 "p": 34,
@@ -858,7 +883,8 @@ const RECIPES = [
 "Mettere le braciole di maiale nella friggitrice preriscaldata.",
 "Selezionare Bistecca, regolare su 10 minuti e premere Avvia/Pausa.",
 "Togliere le costolette di maiale quando sono cotte, lasciare riposare per 5 minuti e poi servire."
-]
+],
+"tb": "costolette-maiale"
 },
 {
 "p": 35,
@@ -892,7 +918,8 @@ const RECIPES = [
 "Cuocere le costolette di maiale a 180° C per 14 minuti.",
 "Togliere dalla friggitrice a cottura terminata e lasciare riposare per 5 minuti.",
 "Tagliare a pezzi e servire."
-]
+],
+"tb": null
 },
 {
 "p": 36,
@@ -925,7 +952,8 @@ const RECIPES = [
 "Spennellare 5 ml di olio d'oliva su ogni filetto avvolto e metterlo nella friggitrice preriscaldata.",
 "Selezionare Bistecca, regolare il tempo a 9 minuti e premere Avvia/Pausa.",
 "Lasciare riposare gli involtini per 10 minuti prima di affettare."
-]
+],
+"tb": null
 },
 {
 "p": 37,
@@ -957,7 +985,8 @@ const RECIPES = [
 "Spruzzare ciascun lato del pesce con uno spray da cucina ed inserirlo nella friggitrice preriscaldata.",
 "Selezionare Frutti di mare e premere Avvia/Pausa.",
 "Togliere con cura una volta terminata la cottura e servire."
-]
+],
+"tb": "pesce-bianco"
 },
 {
 "p": 38,
@@ -984,7 +1013,8 @@ const RECIPES = [
 "Mettere i panini nella friggitrice preriscaldata.",
 "Selezionare Pane, regolare il tempo a 8 minuti e premere Avvia/Pausa.",
 "Tagliare in diagonale e servire."
-]
+],
+"tb": null
 },
 {
 "p": 39,
@@ -1020,7 +1050,8 @@ const RECIPES = [
 "Selezionare Frutti di mare, regolare il tempo a 7 minuti e premere Avvia/Pausa.",
 "Capovolgere il pesce a metà cottura.",
 "Servire il pesce su tortillas di mais con salsa tartara e una spremuta di lime."
-]
+],
+"tb": "pesce-bianco"
 },
 {
 "p": 40,
@@ -1053,7 +1084,8 @@ const RECIPES = [
 "Mettere il salmone nella friggitrice preriscaldata con la pelle rivolta verso il basso. Selezionare Frutti di mare, regolare a 8 minuti e premere Avvia/Pausa.",
 "Al termine, rimuovere il salmone dalla friggitrice e lasciare riposare per 5 minuti, poi glassare con la salsa teriyaki.",
 "Servire su un letto di riso bianco o con verdure grigliate."
-]
+],
+"tb": "salmone"
 },
 {
 "p": 41,
@@ -1082,7 +1114,8 @@ const RECIPES = [
 "Selezionare Frutti di mare e premere Avvia/Pausa.",
 "Unire il burro, il succo di limone, l'aglio e la salsa Worcestershire in una piccola casseruola e scioglierli a fuoco basso per circa 1 minuto.",
 "Servire i filetti di salmone con il riso e condire con la salsa al burro e limone."
-]
+],
+"tb": "salmone"
 },
 {
 "p": 42,
@@ -1118,7 +1151,8 @@ const RECIPES = [
 "Selezionare Gamberetto, regolare il tempo a 5 minuti e premere Avvia/Pausa.",
 "Scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Servire con spicchi di lime."
-]
+],
+"tb": "gamberetti"
 },
 {
 "p": 43,
@@ -1167,7 +1201,8 @@ const RECIPES = [
 "Cuocere le torte di granchio a 205° C per 8 minuti fino a doratura.",
 "Girare le torte di granchio a metà cottura.",
 "Servire con la rémoulade."
-]
+],
+"tb": null
 },
 {
 "p": 44,
@@ -1194,7 +1229,8 @@ const RECIPES = [
 "Mettere il tofu nella friggitrice preriscaldata.",
 "Selezionare Gamberetto, regolare il tempo a 18 minuti e premere Avvia/Pausa.",
 "Scuotere i cestini a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!)."
-]
+],
+"tb": null
 },
 {
 "p": 45,
@@ -1225,7 +1261,8 @@ const RECIPES = [
 "Spazzolare ciascun lato delle fette di melanzana con olio d'oliva.",
 "Mettere le melanzane impanate nella friggitrice preriscaldata in un unico strato e cuocere a 205° C per 8 minuti. Potrebbe essere necessario cuocerle in gruppi.",
 "Capovolgere la melanzana a metà cottura."
-]
+],
+"tb": null
 },
 {
 "p": 46,
@@ -1250,7 +1287,8 @@ const RECIPES = [
 "Mettere i panini nella friggitrice preriscaldata.",
 "Selezionare Pane e premere Avvia/Pausa.",
 "Tagliare in diagonale e servire."
-]
+],
+"tb": "toast"
 },
 {
 "p": 47,
@@ -1287,7 +1325,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori e premere Avvia/Pausa.",
 "Spruzzare un rivestimento di spray da cucina su ciascun lato del pollo e mettere nella friggitrice preriscaldata.",
 "Cuocere a 205° C per 10 minuti, finché diventano dorate e croccanti."
-]
+],
+"tb": "petto-pollo"
 },
 {
 "p": 48,
@@ -1324,7 +1363,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 175° C e premere Avvia/Pausa.",
 "Mettere gli stromboli nella friggitrice preriscaldata.",
 "Cuocere a 175° C per 20 minuti e capovolgere gli stromboli ogni 5 minuti durante la cottura."
-]
+],
+"tb": null
 },
 {
 "p": 49,
@@ -1355,7 +1395,8 @@ const RECIPES = [
 "Selezionare Cibi Surgelati, regolare il tempo a 6 minuti e premere Avvia/Pausa.",
 "Scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Servire con salsa tartara."
-]
+],
+"tb": null
 },
 {
 "p": 50,
@@ -1382,7 +1423,8 @@ const RECIPES = [
 "Spazzolare la parte superiore della crosta della pizza con olio d'oliva.",
 "Mettere la crosta della pizza nella friggitrice preriscaldata e cuocere per 10 minuti a 160° C.",
 "Aggiungere la salsa, il formaggio, il mais, i fagioli neri e i piselli nei 5 minuti rimasti sul timer, poi terminare la cottura."
-]
+],
+"tb": null
 },
 {
 "p": 51,
@@ -1408,7 +1450,8 @@ const RECIPES = [
 "Spazzolare la parte superiore della crosta della pizza con l’olio d'oliva.",
 "Mettere la crosta della pizza nella friggitrice preriscaldata e cuocere per 10 minuti a 160° C.",
 "Aggiungere la salsa marinara, le fette di peperoni, la mozzarella e il parmigiano nei 5 minuti rimasti sul timer, poi terminare la cottura."
-]
+],
+"tb": "pizza"
 },
 {
 "p": 52,
@@ -1442,7 +1485,8 @@ const RECIPES = [
 "Capovolgere gli hamburger a metà cottura per garantire una doratura uniforme.",
 "Aggiungere le fette di formaggio cheddar in ciascun hamburger quando manca 1 minuto di cottura.",
 "Servire su mini panini."
-]
+],
+"tb": "hamburger"
 },
 {
 "p": 53,
@@ -1487,7 +1531,8 @@ const RECIPES = [
 "Mettere i tortini di tacchino nella friggitrice preriscaldata.",
 "Cuocere per 10 minuti a 205° C.",
 "Servire sulle focacce con slaw asiatico."
-]
+],
+"tb": null
 },
 {
 "p": 55,
@@ -1512,7 +1557,8 @@ const RECIPES = [
 "Bagnare con l'olio le punte di asparago e condire con sale e pepe.",
 "Avvolgere 1 fetta di prosciutto intorno ad ogni punta di asparago dall'alto verso il basso e inserire nella friggitrice preriscaldata.",
 "Selezionare Verdure, impostare il tempo per 10 minuti e premere Avvia/Pausa."
-]
+],
+"tb": null
 },
 {
 "p": 56,
@@ -1548,7 +1594,8 @@ const RECIPES = [
 "Scuotere i cestelli a metà cottura.",
 "Mettere le ali in una ciotola e cospargere con l'altra metà del condimento fino a quando non sono ben rivestite.",
 "Servire con del Ranch."
-]
+],
+"tb": "alette-pollo"
 },
 {
 "p": 57,
@@ -1583,7 +1630,8 @@ const RECIPES = [
 "Dopo 20 minuti, mettere le ali in una grande ciotola e mescolare con la glassa.",
 "Riportare le ali nei cestelli della friggitrice e terminare la cottura per i restanti 5 minuti.",
 "Guarnire con cipolle verdi e servire."
-]
+],
+"tb": "alette-pollo"
 },
 {
 "p": 58,
@@ -1620,7 +1668,8 @@ const RECIPES = [
 "Scuotere i cestelli a metà cottura.",
 "Sbattere insieme in una grande ciotola miele, Sriracha, aceto di vino di riso e olio di sesamo.",
 "Mettere le ali cotte nella salsa fino a quando non sono ben coperte e servirle."
-]
+],
+"tb": "alette-pollo"
 },
 {
 "p": 59,
@@ -1648,7 +1697,8 @@ const RECIPES = [
 "Spruzzare i cestelli della friggitrice con uno spray da cucina e aggiungere le ali, spruzzando anche la parte superiore delle ali di pollo.",
 "Selezionare Pollo e premere Avvia/Pausa. Assicurarsi di scuotere i cestelli a metà cottura.",
 "Cospargere con il mix di parmigiano avanzato e servire."
-]
+],
+"tb": "alette-pollo"
 },
 {
 "p": 60,
@@ -1685,7 +1735,8 @@ const RECIPES = [
 "Selezionare Pollo e premere Avvia/Pausa. Assicurarsi di scuotere i cestelli a metà cottura.",
 "Togliere le ali e metterle su un piatto da portata.",
 "Spremere il succo di lime fresco sopra le ali e servire."
-]
+],
+"tb": "alette-pollo"
 },
 {
 "p": 61,
@@ -1711,7 +1762,8 @@ const RECIPES = [
 "Mettere le patatine di tortillas nella friggitrice preriscaldata e cuocere per 8 minuti a 150° C.",
 "Scuotere i cestelli a metà cottura.",
 "Servire con salsa."
-]
+],
+"tb": null
 },
 {
 "p": 62,
@@ -1735,7 +1787,8 @@ const RECIPES = [
 "Mettere una salsiccia tagliata su un'estremità della pasta sfoglia e avvolgere l'impasto attorno alla salsiccia, sigillando l'impasto con un po' d'acqua.",
 "Spazzolare il lato superiore delle salsicce avvolte (lato della giuntura verso il basso) con il latte e metterla nella friggitrice preriscaldata.",
 "Cuocere a 205° C per 10 minuti o fino a doratura."
-]
+],
+"tb": "hotdog"
 },
 {
 "p": 63,
@@ -1774,7 +1827,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 160° C e lasciare riscaldare.",
 "Mettere i funghi ripieni nella friggitrice preriscaldata.",
 "Cuocere i funghi a 160° C per 12 minuti fino a quando il formaggio diventa dorato e frizzante."
-]
+],
+"tb": null
 },
 {
 "p": 64,
@@ -1810,7 +1864,8 @@ const RECIPES = [
 "Selezionare Cibi Surgelati, impostare il tempo per 8 minuti e premere Avvia/Pausa.",
 "Scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Servire con la salsa di marinara preferita o, ancora meglio, con il ranch."
-]
+],
+"tb": null
 },
 {
 "p": 65,
@@ -1841,7 +1896,8 @@ const RECIPES = [
 "Mettere i sottaceti rivestiti su un vassoio e spruzzarli su tutti i lati con uno spray da cucina.",
 "Aggiungere i sottaceti alla friggitrice preriscaldata e cuocere a 180° C per 10 minuti girandoli a metà cottura e, se necessario, spruzzando leggermente di nuovo.",
 "Servire con la salsa preferita."
-]
+],
+"tb": null
 },
 {
 "p": 66,
@@ -1870,7 +1926,8 @@ const RECIPES = [
 "Mettere i jalapeños avvolti nel bacon nella friggitrice preriscaldata.",
 "Selezionare Bacon, regolare il tempo a 16 minuti e premere Avvia/Pausa.",
 "Servire con la salsa preferita."
-]
+],
+"tb": null
 },
 {
 "p": 67,
@@ -1899,7 +1956,8 @@ const RECIPES = [
 "Selezionare Bacon e premere Avvia/Pausa. Al termine della cottura e mettere da parte.",
 "Ripetere con l'altra partita di gamberetti.",
 "Scolare il grasso in eccesso su un tovagliolo di carta e servire."
-]
+],
+"tb": null
 },
 {
 "p": 68,
@@ -1933,7 +1991,8 @@ const RECIPES = [
 "Aggiungere i gamberetti nella friggitrice preriscaldata e spruzzare con uno spray da cucina antiaderente.",
 "Selezionare Cibi Surgelati, regolare il tempo a 8 minuti e premere Avvia/Pausa.",
 "Capovolgere i gamberetti a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!)."
-]
+],
+"tb": "gamberetti"
 },
 {
 "p": 69,
@@ -1967,7 +2026,8 @@ const RECIPES = [
 "Spruzzare abbondantemente le uova con lo spray da cucina.",
 "Mettere le uova nella friggitrice preriscaldata.",
 "Selezionare Cibi Surgelati, regolare il tempo a 15 minuti e premere Avvia/Pausa. Assicurarsi di capovolgere le uova a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!)."
-]
+],
+"tb": null
 },
 {
 "p": 70,
@@ -1998,7 +2058,8 @@ const RECIPES = [
 "Tagliare il pollo marinato in pezzi da 38 mm e infilalo sugli spiedini tagliati a metà.",
 "Mettere gli spiedini nella friggitrice preriscaldata.",
 "Selezionare Pollo, impostare il tempo per 10 minuti e premere Avvia/Pausa."
-]
+],
+"tb": null
 },
 {
 "p": 71,
@@ -2032,7 +2093,8 @@ const RECIPES = [
 "Tagliare le cosce di pollo marinate in pezzi da 38 mm e infilzarli sugli spiedini tagliati a metà.",
 "Inserire gli spiedi nella friggitrice preriscaldata e spruzzare con uno spray da cucina.",
 "Cuocere a 205° C per 10 minuti."
-]
+],
+"tb": null
 },
 {
 "p": 72,
@@ -2061,7 +2123,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori e premere Avvia/Pausa.",
 "Infilare i pezzi di manzo sugli spiedini tagliati a metà e mettere gli spiedini nella friggitrice preriscaldata.",
 "Selezionare Bistecca e premere Avvia/Pausa."
-]
+],
+"tb": "spiedini-manzo"
 },
 {
 "p": 73,
@@ -2098,7 +2161,8 @@ const RECIPES = [
 "Selezionare Bistecca, regolare a 8 minuti e premere Avvia/Pausa.",
 "Spennellare gli spiedini con la salsa teriyaki ogni 2 minuti durante la cottura.",
 "Condire con sale e pepe e servire."
-]
+],
+"tb": null
 },
 {
 "p": 74,
@@ -2130,7 +2194,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori e premere Avvia/Pausa.",
 "Inserire gli spiedi nella friggitrice preriscaldata, selezionare Bistecca, regolare il tempo a 8 minuti e premere Avvia/Pausa.",
 "Servire con condimento allo yogurt al limone o da solo."
-]
+],
+"tb": null
 },
 {
 "p": 76,
@@ -2161,7 +2226,8 @@ const RECIPES = [
 "Selezionare Patatine Fritte, regolare il tempo a 28 minuti e premere Avvia/Pausa. Assicurarsi di scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Togliere i cestelli dalla friggitrice a fine cottura e condire le patate fritte con sale e pepe.",
 "Servire con ketchup o maionese."
-]
+],
+"tb": "patatine-sottili"
 },
 {
 "p": 77,
@@ -2189,7 +2255,8 @@ const RECIPES = [
 "Aggiungere le patate dolci tagliate a una grande ciotola e condirle con l'olio fino a quando sono ricoperte uniformemente.",
 "Cospargere di sale, pepe nero, paprika, aglio in polvere e cipolla in polvere. Mescolare bene.",
 "Mettere le patatine fritte nei cestelli preriscaldati e cuocere per 10 minuti a 205° C. Assicurarsi di scuotere i cestelli a metà cottura."
-]
+],
+"tb": "patate-dolci"
 },
 {
 "p": 78,
@@ -2219,7 +2286,8 @@ const RECIPES = [
 "Selezionare Patatine Fritte, cambiare il tempo a 28 minuti e premere Avvia/Pausa. Assicurarsi di scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Rimuovere i cestelli dalla friggitrice appena finito di cucinare e condire le patatine con Cajun e pepe di Cayenna.",
 "Servire con ketchup o maionese."
-]
+],
+"tb": "patatine-sottili"
 },
 {
 "p": 79,
@@ -2253,7 +2321,8 @@ const RECIPES = [
 "Selezionare Cibi Surgelati, regolare il tempo a 8 minuti e premere Avvia/Pausa.",
 "Scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Servire con un contorno."
-]
+],
+"tb": null
 },
 {
 "p": 80,
@@ -2287,7 +2356,8 @@ const RECIPES = [
 "Mettere gli avocado fritti nei cestelli della friggitrice preriscaldata, spruzzare con uno spray da cucina e cuocere a 205° C per 10 minuti.",
 "Capovolgere gli avocado a metà cottura e spruzzare con altro spray da cucina.",
 "Servire con ketchup o maionese per immersione."
-]
+],
+"tb": null
 },
 {
 "p": 81,
@@ -2321,7 +2391,8 @@ const RECIPES = [
 "Selezionare Patatine Fritte, regolare il tempo a 28 minuti e premere Avvia/Pausa. Assicurarsi di scuotere i cestelli per garantire una cottura uniforme (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Togliere i cestelli dalla friggitrice appena terminata la cottura, poi aggiungere le patatine fritte con formaggio feta, prezzemolo, origano, sale e pepe.",
 "Servire con spicchi di limone."
-]
+],
+"tb": null
 },
 {
 "p": 82,
@@ -2352,7 +2423,8 @@ const RECIPES = [
 "Selezionare Patatine Fritte, impostare il tempo a 20 minuti e premere Avvia/Pausa.",
 "Scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Servire con ketchup o maionese."
-]
+],
+"tb": "patatine-spesse"
 },
 {
 "p": 83,
@@ -2382,7 +2454,8 @@ const RECIPES = [
 "Strofinare le patate ricoperte di olio nella friggitrice preriscaldata.",
 "Cuocere le patate a 165° C per 25 minuti. Assicurarsi di scuotere i cestelli a metà cottura.",
 "Condire le patate con sale e pepe appena finito di cucinare."
-]
+],
+"tb": null
 },
 {
 "p": 84,
@@ -2414,7 +2487,8 @@ const RECIPES = [
 "Spruzzare abbondantemente gli anelli di cipolla con uno spray da cucina.",
 "Mettere gli anelli di cipolla in un singolo strato nei cestelli della friggitrice preriscaldata e cuocere a lotti a 190° C per 10 minuti fino alla loro doratura. Assicurarsi di usare uno spray da cucina per uniformare la cottura.",
 "Servire con la salsa preferita."
-]
+],
+"tb": null
 },
 {
 "p": 85,
@@ -2449,7 +2523,8 @@ const RECIPES = [
 "Ricopre la cipolla con la pastella allargando gli strati e assicurandosi che ogni strato sia coperto con la pastella. Cospargere poi la parte superiore ed inferiore della cipolla con il pangrattato.",
 "Spruzzare il fondo della friggitrice con uno spray da cucina e mettere la cipolla all'interno con il lato tagliato verso l'alto. Spruzzare abbondantemente la parte superiore della cipolla con uno spray da cucina.",
 "Cuocere la cipolla a 205° C per 10 minuti, poi cuocere per altri 15 minuti a 175° C."
-]
+],
+"tb": null
 },
 {
 "p": 86,
@@ -2479,7 +2554,8 @@ const RECIPES = [
 "Aggiungere le patate nella friggitrice preriscaldata e cuocere per 30 minuti a 175° C.",
 "Spennellare il burro fuso sulle patate e cuocere per altri 10 minuti a 175° C.",
 "Guarnire con prezzemolo fresco tritato."
-]
+],
+"tb": "patate-forno"
 },
 {
 "p": 87,
@@ -2506,7 +2582,8 @@ const RECIPES = [
 "Ricoprire le patate tagliate a metà in olio d'oliva e condirle.",
 "Mettere le patate nella friggitrice preriscaldata.",
 "Selezionare Patatine Fritte, impostare il tempo per 20 minuti e premere Avvia/Pausa. Assicurarsi di scuotere i cestini a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!)."
-]
+],
+"tb": null
 },
 {
 "p": 88,
@@ -2533,7 +2610,8 @@ const RECIPES = [
 "Aggiungere le carote alla friggitrice preriscaldata.",
 "Selezionare Ortaggi da Radice e premere Avvia/Pausa. Assicurarsi di scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Servire calde."
-]
+],
+"tb": "verdure-radice"
 },
 {
 "p": 89,
@@ -2559,7 +2637,8 @@ const RECIPES = [
 "Mescolare i broccoli con i condimenti.",
 "Aggiungere i broccoli alla friggitrice preriscaldata.",
 "Selezionare Verdure e premere Avvia/Pausa."
-]
+],
+"tb": "broccoli"
 },
 {
 "p": 90,
@@ -2584,7 +2663,8 @@ const RECIPES = [
 "Mettere le carote nella friggitrice preriscaldata.",
 "Selezionare Ortaggi da Radice e premere Avvia/Pausa. Assicurarsi di scuotere i cestini a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Condire con sale e pepe durante la cottura."
-]
+],
+"tb": "verdure-radice"
 },
 {
 "p": 91,
@@ -2609,7 +2689,8 @@ const RECIPES = [
 "e pepe mescolando per rivestire le cimette in modo uniforme.",
 "Aggiungi il cavolfiore nella friggitrice ad aria preriscaldata.",
 "Selezionare Verdure, poi premere Avvia/Pausa."
-]
+],
+"tb": "broccoli"
 },
 {
 "p": 92,
@@ -2637,7 +2718,8 @@ const RECIPES = [
 "Mescolare il cavolfiore con i condimenti.",
 "Aggiungere il cavolfiore nella friggitrice preriscaldata.",
 "Selezionare Verdure, poi premere Avvia/Pausa."
-]
+],
+"tb": "broccoli"
 },
 {
 "p": 93,
@@ -2661,7 +2743,8 @@ const RECIPES = [
 "Mettere il mais nella friggitrice ad aria preriscaldata.",
 "Selezionare Ortaggi da Radice, regolare il tempo a 10 minuti e premere Avvia/Pausa.",
 "Capovolgere il mais a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!)."
-]
+],
+"tb": "pannocchia"
 },
 {
 "p": 94,
@@ -2687,7 +2770,8 @@ const RECIPES = [
 "Aggiungere la zucca stagionata alla friggitrice preriscaldata.",
 "Selezionare Ortaggi da Radice e premere Avvia/Pausa. Assicurarsi di scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Condire con olio d'oliva a cottura ultimata e servire."
-]
+],
+"tb": "zucchine"
 },
 {
 "p": 95,
@@ -2714,7 +2798,8 @@ const RECIPES = [
 "Tagliare le melanzane pelate a fette spesse 13 mm.",
 "Unire l'olio e i condimenti in una ciotola grande finché non sono ben combinati e aggiungere la melanzana finché tutti i pezzi sono ben ricoperti.",
 "Mettere le melanzane nella friggitrice preriscaldata e cuocere a 205° C per 10 minuti."
-]
+],
+"tb": "zucchine"
 },
 {
 "p": 96,
@@ -2743,7 +2828,8 @@ const RECIPES = [
 "Mettere il pane nella friggitrice preriscaldata.",
 "Selezionare Pane e premere Avvia/Pausa.",
 "Guarnire con prezzemolo fresco tritato al termine della cottura."
-]
+],
+"tb": null
 },
 {
 "p": 97,
@@ -2779,7 +2865,8 @@ const RECIPES = [
 "Aggiungere i muffin nella friggitrice preriscaldata.",
 "Selezionare Pane, regolare il tempo a 15 minuti e premere Avvia/Pausa.",
 "Servire i muffin con il burro o così come sono."
-]
+],
+"tb": "muffin"
 },
 {
 "p": 98,
@@ -2813,7 +2900,8 @@ const RECIPES = [
 "Rivestire i cestelli della friggitrice preriscaldata con carta da forno.",
 "Spennellare i biscotti con burro fuso e metterli sopra la carta da forno.",
 "Cuocere i biscotti a 175° C per 12 minuti."
-]
+],
+"tb": null
 },
 {
 "p": 99,
@@ -2841,7 +2929,8 @@ const RECIPES = [
 "Aggiungere la miscela alla friggitrice preriscaldata.",
 "Selezionare Ortaggi da Radice, regolare il tempo a 8 minuti, poi premere Avvia/Pausa. Assicurarsi di scuotere i cestelli a metà cottura (la funzione Promemoria di Scuotimento ti dirà quando!).",
 "Grattugiare il parmigiano per guarnire, poi servire."
-]
+],
+"tb": "cavoletti"
 },
 {
 "p": 101,
@@ -2886,7 +2975,8 @@ const RECIPES = [
 "Mettere i rotoli di cannella su carta da forno e nella friggitrice preriscaldata.",
 "Cuocere i panini alla cannella a 165° C per 12 minuti.",
 "Distribuire la glassa di crema di formaggio sulla parte superiore quando sono cotti."
-]
+],
+"tb": "involtini-cannella"
 },
 {
 "p": 102,
@@ -2921,7 +3011,8 @@ const RECIPES = [
 "Versare l'impasto nel recipiente e metterlo nella friggitrice preriscaldata.",
 "Cuocere i soufflés a 165° C per 13 minuti.",
 "Spolverare i soufflé con zucchero a velo e servire immediatamente."
-]
+],
+"tb": null
 },
 {
 "p": 103,
@@ -2954,7 +3045,8 @@ const RECIPES = [
 "Piegare gli ingredienti asciutti sul bagnato e mescolare le noci tritate.",
 "Ungere una mini teglia con lo spray da cucina e poi riempirla di pastella. Inserire nella friggitrice preriscaldata.",
 "Selezionare Desserts, regolare a 40 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "quick-bread"
 },
 {
 "p": 104,
@@ -2988,7 +3080,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 175° C e premere Start/Press.",
 "Mescolare insieme l'uovo e il latte e spazzolare le parti superiori di ciascuna torta.",
 "Mettere le torte nella friggitrice preriscaldata e cuocere a 175° C per 10 minuti, finché non diventano dorate."
-]
+],
+"tb": "torta"
 },
 {
 "p": 105,
@@ -3036,7 +3129,8 @@ const RECIPES = [
 "Selezionare Pane, regolare il tempo a 45 minuti e premere Avvia/Pausa.",
 "Mescolare insieme il miele e l'acqua e spennellare la torta a cottura terminata.",
 "Guarnire con noci tritate tostate."
-]
+],
+"tb": "torta"
 },
 {
 "p": 106,
@@ -3071,7 +3165,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 160° C e premere Avvia/Pausa.",
 "Posizionare la torta nella friggitrice preriscaldata.",
 "Selezionare Pane, regolare il tempo a 30 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "torta"
 },
 {
 "p": 107,
@@ -3107,7 +3202,8 @@ const RECIPES = [
 "Ungere le tazze dei muffin con lo spray da cucina e versare la pastella finché le tazze sono piene a ¾.",
 "Posizionare con cautela le tazze dei muffin nella friggitrice preriscaldata. Selezionare Desserts, regolare il tempo a 15 minuti, poi premere Avvia/Pausa.",
 "Rimuovere i muffin quando sono cotti e lasciarli raffreddare per 10 minuti. Poi servire."
-]
+],
+"tb": "muffin"
 },
 {
 "p": 108,
@@ -3143,7 +3239,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 150° C e premere Avvia/Pausa.",
 "Posizionare con attenzione le tazze dei muffin nella friggitrice preriscaldata. Potrebbe essere necessario cucinare in gruppi.",
 "Selezionare Desserts, regolare il tempo a 15 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "muffin"
 },
 {
 "p": 109,
@@ -3173,7 +3270,8 @@ const RECIPES = [
 "Aggiungere gli amaretti di cocco alla friggitrice preriscaldata.",
 "Selezionare Desserts, regolare il tempo a 15 minuti e premere Avvia/Pausa.",
 "Lasciare raffreddare gli amaretti per 5-10 minuti, poi servire."
-]
+],
+"tb": "biscotti"
 },
 {
 "p": 110,
@@ -3207,7 +3305,8 @@ const RECIPES = [
 "Selezionare Preheat sulla friggitrice ad Aria Cosori, regolare a 150° C e premere Avvia/Pausa.",
 "Posizionare con attenzione le tazze dei muffin nella friggitrice preriscaldata. Potrebbe essere necessario cucniare in gruppi.",
 "Selezionare Desserts, regolare il tempo a 15 minuti e premere Avvia/Pausa."
-]
+],
+"tb": "muffin"
 },
 {
 "p": 111,
@@ -3242,6 +3341,7 @@ const RECIPES = [
 "Ungere le tazze di muffin con lo spray da cucina e versare la pastella finché le tazze sono piene a ¾.",
 "Posizionare con attenzione le tazze dei muffin nella friggitrice preriscaldata. Selezionare Desserts e regolare il tempo a 15 minuti, poi premere Avvia/Pausa.",
 "Rimuovere i muffin quando sono pronti e lasciarli raffreddare per 10 minuti prima di servirli."
-]
+],
+"tb": "muffin"
 }
 ];
