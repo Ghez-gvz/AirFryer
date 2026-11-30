@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16130f">
+<title>Cosori Turbo Blaze 6L — Cosa cucino?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍟</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <h1>Cosa cucino?</h1>
+    <p class="sub">Cosori Turbo Blaze · 6 L</p>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab is-on" data-tab="cerca" role="tab">Cerca</button>
+  <button class="tab" data-tab="converti" role="tab">Forno → AF</button>
+  <button class="tab" data-tab="funzioni" role="tab">Funzioni</button>
+  <button class="tab" data-tab="consigli" role="tab">Consigli</button>
+</nav>
+
+<main>
+
+<!-- ============ CERCA ============ -->
+<section class="panel is-on" id="tab-cerca">
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="es. alette di pollo croccanti" autocomplete="off"
+           enterkeyhint="search" aria-label="Cosa vuoi cucinare">
+    <button id="clear" class="clear" aria-label="Pulisci">×</button>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="qty-row" id="qtyRow" hidden>
+    <span class="qty-label">Quantità nel cestello</span>
+    <div class="seg" id="qtySeg">
+      <button data-q="0">Poca</button>
+      <button data-q="1" class="is-on">Normale</button>
+      <button data-q="2">Pieno</button>
+    </div>
+  </div>
+
+  <div id="result"></div>
+  <div id="alts"></div>
+</section>
+
+<!-- ============ CONVERTITORE ============ -->
+<section class="panel" id="tab-converti">
+  <p class="lead">Scrivi i dati della ricetta da forno: ti do l'equivalente per la Cosori, modalità inclusa.</p>
+
+  <div class="form">
+    <label class="field">
+      <span>Piatto <em>(facoltativo, serve a indovinare la modalità)</em></span>
+      <input id="cv-dish" type="text" placeholder="es. torta di mele / pollo arrosto" autocomplete="off">
+    </label>
+    <div class="field-row">
+      <label class="field">
+        <span>Temp. forno (°C)</span>
+        <input id="cv-temp" type="number" inputmode="numeric" placeholder="180" min="30" max="300">
+      </label>
+      <label class="field">
+        <span>Tempo (min)</span>
+        <input id="cv-time" type="number" inputmode="numeric" placeholder="40" min="1" max="600">
+      </label>
+    </div>
+    <label class="check">
+      <input id="cv-vent" type="checkbox">
+      <span>Era già forno <strong>ventilato</strong></span>
+    </label>
+    <button id="cv-go" class="btn-primary">Converti</button>
+  </div>
+
+  <div id="cv-result"></div>
+</section>
+
+<!-- ============ FUNZIONI ============ -->
+<section class="panel" id="tab-funzioni">
+  <h2 class="h2">Funzioni di cottura</h2>
+  <div id="modeList"></div>
+
+  <h2 class="h2">Preriscaldamento</h2>
+  <table class="tbl">
+    <thead><tr><th>Temperatura impostata</th><th>Durata</th></tr></thead>
+    <tbody id="preheatTbl"></tbody>
+  </table>
+  <p class="note">Dopo il preriscaldamento il display mostra <strong>End</strong>. Se non premi nulla entro 20 minuti la friggitrice si spegne da sola.</p>
+
+  <h2 class="h2">Tutte le schede</h2>
+  <div class="search-wrap small">
+    <input id="browse" type="search" placeholder="filtra l'elenco…" autocomplete="off" aria-label="Filtra elenco">
+  </div>
+  <div id="allFoods"></div>
+</section>
+
+<!-- ============ CONSIGLI ============ -->
+<section class="panel" id="tab-consigli">
+  <div id="tipList"></div>
+  <div class="card oil-card">
+    <h3>Come conto le spruzzate d'olio</h3>
+    <p>Le spruzzate <strong>non sono nel manuale</strong>: è una mia stima, calcolata su uno spruzzino normale (circa 1 ml a spruzzata) e sulla quantità di riferimento di ogni scheda.</p>
+    <ul>
+      <li><strong>0 spruzzate</strong> — surgelati già pre-fritti, pancetta, salsicce: hanno già il loro grasso.</li>
+      <li><strong>2-4</strong> — carne magra, pesce, verdure: giusto per dorare.</li>
+      <li><strong>4-7</strong> — patate fresche e impanature: servono per la crosta.</li>
+    </ul>
+    <p>Spruzza sul cibo, non sul cestello, mescolando in una ciotola prima di infornare: viene molto più uniforme.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  Dati dal ricettario Cosori Turbo Blaze (ed. IT, pagg. 42-49). Le schede marcate
+  <span class="badge est">stima</span> sono estrapolazioni, non ufficiali.
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
