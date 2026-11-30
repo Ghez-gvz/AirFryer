@@ -72,8 +72,19 @@ python3 -m http.server 8000
 # poi apri http://localhost:8000
 ```
 
-Da telefono conviene aggiungerla alla schermata Home: è una PWA, quindi parte a schermo
-intero e continua a funzionare senza rete.
+## Installarla sul telefono
+
+L'app è una PWA completa: manifest, service worker, icone 192/512 e apple-touch-icon.
+Servita da un host HTTPS si installa sulla schermata Home e funziona **senza rete**
+(verificato: a rete staccata la pagina si ricarica con tutti i dati).
+
+- **Android / Chrome**: menu ⋮ → *Installa app* (o *Aggiungi a schermata Home*).
+- **iPhone / Safari**: Condividi → *Aggiungi alla schermata Home*.
+
+Serve un'origine HTTPS vera: dal link di un artifact di Claude il service worker è
+bloccato dalla sandbox, quindi si ottiene solo un segnalibro che apre claude.ai.
+Con GitHub Pages (repository pubblico) o un qualsiasi host statico si ottiene invece
+l'app vera e propria.
 
 ## Struttura
 

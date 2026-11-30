@@ -1,13 +1,18 @@
 {
-  "name": "Cosori Turbo Blaze — Cosa cucino?",
+  "name": "Cosa cucino? — Cosori Turbo Blaze",
   "short_name": "Cosa cucino?",
   "description": "Temperature, tempi, modalità e spruzzate d'olio per la friggitrice ad aria Cosori Turbo Blaze 6 L.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#16130f",
   "theme_color": "#16130f",
+  "lang": "it",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

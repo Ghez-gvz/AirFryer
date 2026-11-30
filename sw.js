@@ -1,5 +1,5 @@
-const CACHE = 'cosori-v2';
-const ASSETS = ['.', 'index.html', 'css/style.css', 'js/data.js', 'js/recipes.js', 'js/app.js', 'manifest.webmanifest', 'icon.svg'];
+const CACHE = 'cosori-v3';
+const ASSETS = ['.', 'index.html', 'css/style.css', 'js/data.js', 'js/recipes.js', 'js/app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
